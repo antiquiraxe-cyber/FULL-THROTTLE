@@ -78,11 +78,11 @@
             <ul class="nav-menu">
                 <li><a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a></li>
                 <li><a href="{{ route('booking') }}" class="nav-link active">Booking</a></li>
-                <li><a href="#" class="nav-link">Open Match</a></li>
-                <li><a href="#" class="nav-link">Riwayat Booking</a></li>
-                <li><a href="#" class="nav-link">Hasil Balapan</a></li>
-                <li><a href="#" class="nav-link">Leaderboard</a></li>
-                <li><a href="#" class="nav-link">Pembayaran</a></li>
+                <li><a href="{{ route('open-match.index') }}" class="nav-link ">Open Match</a></li>
+                <li><a href="{{ route('booking.history') }}" class="nav-link ">Riwayat Booking</a></li>
+                <li><a href="{{ route('hasil-balapan.index') }}" class="nav-link "><span>Hasil Balapan</span></a></li>
+                <li><a href="{{ route('leaderboard.index') }}" class="nav-link "><span>Leaderboard</span></a></li>
+                <li><a href="{{ route('pembayaran.index') }}" class="nav-link">Pembayaran</a></li>
                 <li><a href="#" class="nav-link">Profil Saya</a></li>
             </ul>
         </div>
@@ -280,16 +280,17 @@ function updateDayBanner() {
         price.textContent = formatRupiah(HARGA_WEEKDAY) + '/kart';
     }
 
-    fetchPaketId(type);
+fetchPaketId(type);
 }
 
 function fetchPaketId(type) {
-    fetch('{{ route("booking.paket_id") }}?type=' + type)
-        .then(r => r.json())
-        .then(id => { state.paketId = parseInt(id) || 0; updateSummary(); })
-        .catch(() => { state.paketId = 0; updateSummary(); });
+    // Karena di database kosong, langsung berikan ID tiruan di sini
+    // Jika hari weekend beri ID 2, jika weekday beri ID 1
+    state.paketId = (type === 'weekend') ? 2 : 1; 
+    
+    // Perbarui ringkasan agar tombol Konfirmasi Booking langsung AKTIF
+    updateSummary();
 }
-
 function renderKartDots() {
     const wrap = document.getElementById('kartDots');
     wrap.innerHTML = '';

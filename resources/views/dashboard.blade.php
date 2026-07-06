@@ -51,11 +51,11 @@
             <ul class="nav-menu">
                 <li><a href="{{ route('dashboard') }}" class="nav-link active">Dashboard</a></li>
                 <li><a href="{{ route('booking') }}" class="nav-link">Booking</a></li>
-                <li><a href="#" class="nav-link">Open Match</a></li>
-                <li><a href="#" class="nav-link">Riwayat Booking</a></li>
-                <li><a href="#" class="nav-link">Hasil Balapan</a></li>
-                <li><a href="#" class="nav-link">Leaderboard</a></li>
-                <li><a href="#" class="nav-link">Pembayaran</a></li>
+                <li><a href="{{ route('open-match.index') }}" class="nav-link ">Open Match</a></li>
+                <li><a href="{{ route('booking.history') }}" class="nav-link ">Riwayat Booking</a></li>
+                <li><a href="{{ route('hasil-balapan.index') }}" class="nav-link "><span>Hasil Balapan</span></a></li>
+                <li><a href="{{ route('leaderboard.index') }}" class="nav-link "><span>Leaderboard</span></a></li>
+                <li><a href="{{ route('pembayaran.index') }}" class="nav-link">Pembayaran</a></li>
                 <li><a href="#" class="nav-link">Profil Saya</a></li>
             </ul>       
         </div>
