@@ -24,7 +24,7 @@
                 <li><a href="{{ route('hasil-balapan.index') }}" class="nav-link active"><span>Hasil Balapan</span></a></li>
                 <li><a href="{{ route('leaderboard.index') }}" class="nav-link "><span>Leaderboard</span></a></li>
                 <li><a href="{{ route('pembayaran.index') }}" class="nav-link">Pembayaran</a></li>
-                <li><a href="#" class="nav-link">Profil Saya</a></li>
+                <li><a href="{{ route('profil.index') }}" class="nav-link "><span>Profil Saya</span></a></li>
             </ul>
             </div>
 

@@ -14,14 +14,14 @@
                     <h2>GoKart Admin</h2>
                     <p>Management System</p>
                 </div>
-                <ul class="nav-menu">
-                    <li><a href="{{ route('admin.dashboard') }}" class="nav-link active"><span>Dashboard</span></a></li>
-                    <li><a href="#" class="nav-link"><span>Riwayat Keuangan</span></a></li>
-                    <li><a href="#" class="nav-link"><span>Input Waktu Balap</span></a></li>
-                    <li><a href="#" class="nav-link"><span>Lihat Leaderboard</span></a></li>
-                    <li><a href="#" class="nav-link"><span>Kelola Paket</span></a></li>
-                    <li><a href="#" class="nav-link"><span>Kelola Users</span></a></li>
-                </ul>
+                    <ul class="nav-menu">
+                        <li><a href="{{ route('admin.dashboard') }}" class="nav-link active"><span>Dashboard</span></a></li>
+                        <li><a href="{{ route('admin.riwayat_keuangan') }}" class="nav-link"><span>Riwayat Keuangan</span></a></li>
+                        <li><a href="{{ route('admin.input_waktu') }}" class="nav-link"><span>Input Waktu Balap</span></a></li>
+                        <li><a href="{{ route('admin.leaderboard.index') }}" class="nav-link e"><span>Lihat Leaderboard</span></a></li>
+                        <li><a href="{{ route('admin.kelolapaket') }}" class="nav-link"><span>Kelola Paket</span></a></li>
+                        <li><a href="{{ route('admin.kelolausers') }}" class="nav-link "><span>Kelola Users</span></a></li>
+                    </ul>
             </div>
             <div class="sidebar-bottom">
                 <div class="sidebar-user">
@@ -144,4 +144,4 @@
 
     <script src="{{ asset('script.js') }}"></script>
 </body>
-</html>
+</html> 
