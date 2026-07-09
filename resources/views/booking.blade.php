@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GoKart Racing - Booking</title>
     <link rel="stylesheet" href="{{ asset('style-booking.css') }}">
     <style>
@@ -405,18 +405,14 @@ document.getElementById('formBooking').addEventListener('submit', function(e) {
             const id = result.trim().replace(/\D/g, '');
             if (id !== '') {
                 alert('🎉 Booking Berhasil! Silakan lakukan pembayaran.');
-                window.location.href = '#';
+                // Arahkan langsung ke halaman pembayaran beserta ID Booking-nya
+                window.location.href = '{{ route("pembayaran.index") }}?id=' + id;
             } else {
                 alert('Gagal: ' + result);
                 btn.disabled = false;
                 btn.textContent = 'Konfirmasi Booking';
             }
         })
-        .catch(() => {
-            alert('Koneksi gagal. Coba lagi.');
-            btn.disabled = false;
-            btn.textContent = 'Konfirmasi Booking';
-        });
 });
 
 function toggleOpen(checked) {

@@ -73,7 +73,13 @@ class BookingController extends Controller
         $user_id = Auth::id();
         $user_logged = Auth::user();
 
-        // Menggunakan tanda petik pada 'p.id' agar tidak memicu error undefined constant
+        // 0. AUTO UPDATE: Ubah pesanan aktif yang sudah lunas namun waktunya sudah lewat menjadi 'selesai'
+        DB::table('booking')
+            ->where('status', 'aktif')
+            ->where('bukti_transfer', 'LUNAS')
+            ->whereRaw("CONCAT(tanggal_booking, ' ', jam_booking) < NOW()")
+            ->update(['status' => 'selesai']);
+
         $riwayat = DB::table('booking as b')
             ->join('paket_bermain as p', 'b.paket_id', '=', 'p.id')
             ->select('b.*', 'p.nama_paket')
@@ -82,10 +88,8 @@ class BookingController extends Controller
             ->orderBy('b.jam_booking', 'DESC')
             ->get();
 
-        // Ganti dari view('booking.riwayat') menjadi:
         return view('riwayat', compact('riwayat', 'user_logged'));
     }
-
     // Pengganti detail_booking.php
     public function detail($id)
     {
@@ -126,7 +130,7 @@ class BookingController extends Controller
             return redirect()->route('booking.history')->with('msg', 'notfound');
         }
 
-        // Cek syarat pembatalan
+        // Cek syarat pembatalan (hanya boleh jika aktif dan belum bayar)
         if ($booking->status !== 'aktif' || !empty($booking->bukti_transfer)) {
             return redirect()->route('booking.history')->with('msg', 'cannot_cancel');
         }
@@ -139,7 +143,15 @@ class BookingController extends Controller
                 'updated_at' => now()
             ]);
 
-        if ($update) {
+        // Menggunakan !== false agar terhindar dari bug '0 rows affected'
+        if ($update !== false) {
+            // FIX BUG OPEN MATCH: Jika ini open match, batalkan juga semua peserta yang numpang join
+            if ($booking->is_open_match == 1) {
+                DB::table('peserta_open_match')
+                    ->where('booking_id', $id)
+                    ->update(['status' => 'dibatalkan']);
+            }
+
             return redirect()->route('booking.history')->with('msg', 'cancel_success');
         } else {
             return redirect()->route('booking.history')->with('msg', 'cancel_failed');

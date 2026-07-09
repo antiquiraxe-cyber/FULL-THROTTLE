@@ -77,7 +77,19 @@
         @foreach($riwayat as $row)
             @php
                 $status = strtolower($row->status);
-                $can_cancel = ($status === 'aktif' && empty($row->bukti_transfer));
+                $displayStatus = ucfirst($row->status);
+                $customStyle = '';
+
+                // Logika Penentuan Teks Status Dinamis
+                if ($status === 'aktif') {
+                    if ($row->bukti_transfer === 'LUNAS') {
+                        $displayStatus = 'Siap Bermain';
+                        $customStyle = 'background-color: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; font-weight: bold;';
+                    } else {
+                        $displayStatus = 'Menunggu Validasi';
+                        $customStyle = 'background-color: #fef3c7; color: #92400e; border: 1px solid #fde68a; font-weight: bold;';
+                    }
+                }
             @endphp
             <tr>
                 <td><strong>#BK{{ str_pad($row->id, 3, '0', STR_PAD_LEFT) }}</strong></td>
@@ -86,18 +98,13 @@
                 <td>{{ date('H:i', strtotime($row->jam_booking)) }} WIB</td>
                 <td><strong>Rp {{ number_format($row->total_harga, 0, ',', '.') }}</strong></td>
                 <td>
-                    <span class="status-badge {{ $status }}">
-                        {{ ucfirst($row->status) }}
+                    <span class="status-badge {{ $status }}" style="{{ $customStyle }}">
+                        {{ $displayStatus }}
                     </span>
                 </td>
                 <td>
                     <div class="btn-action-group">
                         <a href="{{ route('booking.detail', $row->id) }}" class="btn-detail">Detail</a>
-                        @if($can_cancel)
-                            <button class="btn-cancel" onclick="confirmCancel({{ $row->id }}, '{{ date('d M Y', strtotime($row->tanggal_booking)) }}', '{{ htmlspecialchars($row->nama_paket) }}')">
-                                Batalkan
-                            </button>
-                        @endif
                     </div>
                 </td>
             </tr>
@@ -118,31 +125,5 @@
     </main>
 </div>
 
-<div class="modal-overlay" id="cancelModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; z-index: 9999;">
-    <div class="modal-box" style="background: white; padding: 25px; border-radius: 12px; max-width: 450px; width: 90%; text-align: center;">
-        <span style="font-size: 2.5rem; display: block; margin-bottom: 10px;">🚫</span>
-        <h3 style="margin-bottom: 10px;">Batalkan Booking?</h3>
-        <p id="modalDesc" style="font-size: 0.9rem; color: #6c757d; margin-bottom: 20px;">Apakah Anda yakin?</p>
-        <div class="modal-actions" style="display: flex; gap: 10px; justify-content: center;">
-            <button class="modal-btn-cancel" style="padding: 10px 20px; background: #f1faee; border: 1px solid #dee2e6; border-radius: 6px; cursor: pointer;" onclick="closeModal()">Tidak, Kembali</button>
-            <form id="cancelForm" method="POST" action="">
-                @csrf
-                <button type="submit" class="modal-btn-confirm" style="padding: 10px 20px; background: #e63946; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Ya, Batalkan</button>
-            </form>
-        </div>
-    </div>
-</div>
-
-<script>
-    function confirmCancel(bookingId, tanggal, paket) {
-        document.getElementById('modalDesc').textContent = `Yakin membatalkan booking #BK${String(bookingId).padStart(3,'0')} — paket "${paket}" pada ${tanggal}? Tindakan ini tidak dapat diurungkan.`;
-        // Set action form ke route pembatalan laravel
-        document.getElementById('cancelForm').action = `/booking/batalkan/${bookingId}`;
-        document.getElementById('cancelModal').style.display = 'flex';
-    }
-    function closeModal() {
-        document.getElementById('cancelModal').style.display = 'none';
-    }
-</script>
 </body>
 </html>

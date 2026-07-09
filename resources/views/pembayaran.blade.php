@@ -2,12 +2,10 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GoKart Racing - Pembayaran</title>
     <link rel="stylesheet" href="{{ asset('style1.css') }}">
-    <script type="text/javascript" 
-            src="https://app.sandbox.midtrans.com/snap/snap.js" 
-            data-client-key="Mid-client-afwdGQ7rcekTGS-9"></script>
+    
     <style>
         /* Tetapkan CSS bawaan asli Anda di sini */
         .bill-table-wrapper { overflow-x: auto; margin-top: 0.5rem; }
@@ -75,7 +73,7 @@
     <main class="main">
         <header class="header">
             <h1>Pusat Pembayaran</h1>
-            <p>Selesaikan tagihan Anda via Midtrans Sandbox Gateway</p>
+            <p>Selesaikan tagihan Anda dengan mudah</p>
         </header>
 
         @if($allBookings->count() > 0)
@@ -157,18 +155,24 @@
 
                     <section class="card payment-method-panel">
                         <span class="method-icon">🏦</span>
-                        <h3>Metode Pembayaran Online</h3>
-                        <p>Mendukung QRIS, Virtual Account, Kartu Kredit, dan berbagai e-Wallet via Midtrans Sandbox.</p>
+                        <h3>Transfer Manual</h3>
+                        <p>Silakan lakukan transfer sesuai total tagihan ke salah satu rekening di bawah ini:</p>
 
-                        @if($snapToken != "")
-                            <button id="pay-button" class="btn-gateway">🚀 Buka Gerbang Pembayaran</button>
-                        @else
-                            <div class="alert-error">
-                                <strong>⚠️ Gagal memuat sesi transaksi!</strong>
-                                @if($curlError != "") <code>Error: {{ $curlError }}</code> @endif
-                                <code>Respon Midtrans: {{ $midtransResponse != "" ? $midtransResponse : "Tidak ada koneksi ke server Midtrans." }}</code>
-                            </div>
-                        @endif
+                        <div style="text-align: left; margin: 15px auto; max-width: 280px; background: #f9f9f9; padding: 15px; border-radius: 8px; border: 1px solid #eee;">
+                            <p style="margin: 0 0 10px 0; color: var(--dark);"><strong>Bank BCA:</strong><br>5211539616 (a.n Sakha Yusuf Pasha)</p>
+                            <p style="margin: 0 0 10px 0; color: var(--dark);"><strong>Bank JAGO:</strong><br>506178941258 (a.n Sakha Yusuf Pasha)</p>
+                            <p style="margin: 0; color: var(--dark);"><strong>DANA / GoPay / Shopeepay:</strong><br>081298644009</p>
+                        </div>
+                        
+                        <p style="margin-top: 15px; margin-bottom: 10px; color: var(--dark);"><strong>Atau Scan QRIS:</strong></p>
+                        <img src="{{ asset('qris.jpeg') }}" alt="QRIS Pembayaran" style="max-width: 200px; border-radius: 10px; border: 1px solid #ddd; padding: 5px; margin-bottom: 20px;">
+
+                        <a href="https://wa.me/6285157322611?text={{ urlencode('Halo Admin, saya sudah melakukan pembayaran untuk booking dengan nomor invoice #BK-' . str_pad($dataBooking->id, 3, '0', STR_PAD_LEFT) . ' sebesar Rp ' . number_format($dataBooking->total_harga, 0, ',', '.') . '. Mohon proses verifikasinya, terima kasih!') }}" 
+                        target="_blank" 
+                        class="btn-gateway" 
+                        style="text-decoration: none; display: block; box-sizing: border-box; text-align: center;">
+                        ✅ Konfirmasi via WhatsApp
+                        </a>
                     </section>
                 </div>
             @endif
@@ -185,26 +189,5 @@
     </main>
 </div>
 
-@if($snapToken != "")
-<script type="text/javascript">
-    const payButton = document.getElementById('pay-button');
-    if (payButton) {
-        payButton.addEventListener('click', function () {
-            window.snap.pay('{{ $snapToken }}', {
-                onSuccess: function (result) {
-                    alert("🎉 Pembayaran Sukses! Terima kasih.");
-                    window.location.href = "/riwayat-booking"; // Sesuaikan target URL riwayat Anda
-                },
-                onPending: function (result) {
-                    alert("Menunggu Anda menyelesaikan transaksi.");
-                },
-                onError: function (result) {
-                    alert("Transaksi ditolak atau gagal. Silakan coba lagi.");
-                }
-            });
-        });
-    }
-</script>
-@endif
 </body>
 </html>

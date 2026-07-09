@@ -40,7 +40,7 @@
         <main class="main">
             <header class="header">
                 <h1>Overview Dashboard</h1>
-                <p>Verifikasi pembayaran sirkuit racing hub secara real-time</p>
+                <p>Verifikasi pembayaran manual via konfirmasi WhatsApp secara real-time</p>
             </header>
 
             @if(session('success'))
@@ -97,7 +97,7 @@
                                 <th>Nama Pembalap</th>
                                 <th>Paket Pilihan</th>
                                 <th style="text-align: right;">Total Tagihan</th>
-                                <th style="text-align: center;">Bukti Upload</th>
+                                <th style="text-align: center;">Status Verifikasi</th>
                                 <th style="text-align: center;">Tindakan</th>
                             </tr>
                         </thead>
@@ -124,7 +124,7 @@
                                         Rp {{ number_format($row->total_harga, 0, ',', '.') }}
                                     </td>
                                     <td style="text-align: center;">
-                                        <a href="{{ asset('pembayaran/uploads/' . $row->bukti_transfer) }}" target="_blank" class="view-proof-btn">Lihat Bukti</a>
+                                        <span style="color: #d97706; font-weight: bold; background: #fef3c7; padding: 4px 10px; border-radius: 6px; font-size: 0.85rem;">Menunggu WA</span>
                                     </td>
                                     <td style="text-align: center;">
                                         <div class="action-buttons">
@@ -144,4 +144,4 @@
 
     <script src="{{ asset('script.js') }}"></script>
 </body>
-</html> 
+</html>

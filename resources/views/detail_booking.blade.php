@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Detail Booking #BK{{ str_pad($data->id, 3, '0', STR_PAD_LEFT) }}</title>
     <link rel="stylesheet" href="{{ asset('style1.css') }}">
     <link rel="stylesheet" href="{{ asset('riwayat_booking.css') }}">

@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GoKart Racing - Dashboard</title>
     <link rel="stylesheet" href="{{ asset('style-dashboard.css') }}">
     <style>
@@ -46,7 +46,7 @@
         <div class="sidebar-top">
             <div class="brand">
                 <h2>GoKart Racing</h2>
-                <p>Booking System</p>
+                <p>Booking System</p>   
             </div>
             <ul class="nav-menu">
                 <li><a href="{{ route('dashboard') }}" class="nav-link active">Dashboard</a></li>
@@ -101,40 +101,39 @@
         </section>
 
         <section class="booking">
-            <h2>Booking Berikutnya</h2>
-            <div class="booking-list">
-                @if(count($next_bookings) > 0)
-                    @foreach($next_bookings as $row)
-                        <div class="card booking-box" style="margin-bottom: 1rem;">
-                            <div class="booking-left">
-                                <p class="booking-date">
-                                    📅 {{ $row->tanggal_booking ? date('d M Y', strtotime((string)$row->tanggal_booking)) : '-' }} | 
-                                    ⏰ {{ $row->jam_booking ? date('H:i', strtotime((string)$row->jam_booking)) : '-' }}
-                                </p>
-                                <div class="booking-detail">
-                                    <span><strong>Paket:</strong> {{ $row->nama_paket }}</span>
-                                    <span><strong>Durasi:</strong> {{ (int)$row->durasi_menit }} Menit</span>
-                                    <span><strong>Pemain:</strong> {{ (int)$row->jumlah_orang }} Orang</span>
-                                    @if(!empty($row->is_open_match))
-                                        <span class="om-badge" style="margin-left:0;">🟢 OPEN MATCH</span>
-                                    @endif
-                                </div>
-                            </div>
-                            <div class="booking-right">
-                                <button class="btn btn-secondary" onclick="window.location.href='#'">
-                                    Detail
-                                </button>
-                            </div>
+    <h2>Booking Berikutnya</h2>
+    <div class="booking-list">
+        @if(count($next_bookings) > 0)
+            @foreach($next_bookings as $row)
+                <div class="card booking-box" style="margin-bottom: 1rem;">
+                    <div class="booking-left">
+                        <p class="booking-date">
+                            📅 {{ $row->tanggal_booking ? date('d M Y', strtotime((string)$row->tanggal_booking)) : '-' }} | 
+                            ⏰ {{ $row->jam_booking ? date('H:i', strtotime((string)$row->jam_booking)) : '-' }}
+                        </p>
+                        <div class="booking-detail">
+                            <span><strong>Paket:</strong> {{ $row->nama_paket }}</span>
+                            <span><strong>Durasi:</strong> {{ (int)$row->durasi_menit }} Menit</span>
+                            <span><strong>Pemain:</strong> {{ (int)$row->jumlah_orang }} Orang</span>
+                            @if(!empty($row->is_open_match))
+                                <span class="om-badge" style="margin-left:0;">🟢 OPEN MATCH</span>
+                            @endif
                         </div>
-                    @endforeach
-                @else
-                    <div class="card booking-box">
-                        <p class="empty-state">Belum ada jadwal balapan aktif. Yuk, booking sekarang!</p>
                     </div>
-                @endif
+                    <div class="booking-right">
+                        <button class="btn btn-secondary" onclick="window.location.href='{{ route('booking.detail', $row->id) }}'">
+                            Detail
+                        </button>
+                    </div>
+                </div>
+            @endforeach
+        @else
+            <div class="card" style="text-align: center; padding: 2rem; color: #6c757d; font-style: italic;">
+                Belum ada jadwal booking terdekat.
             </div>
-        </section>
-
+        @endif
+    </div>
+</section>
         <section class="aksi">
             <h2>Aksi Cepat</h2>
             <div class="aksi-container">
