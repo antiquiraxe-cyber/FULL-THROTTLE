@@ -74,7 +74,7 @@
 <div class="container">
     <aside class="sidebar">
         <div class="sidebar-top">
-            <div class="brand"><h2>GoKart Racing</h2><p>Booking System</p></div>
+            <div class="brand"><h2>FULL THROTTLE</h2><p>Booking System</p></div>
             <ul class="nav-menu">
                 <li><a href="{{ route('dashboard') }}" class="nav-link">Dashboard</a></li>
                 <li><a href="{{ route('booking') }}" class="nav-link active">Booking</a></li>

@@ -5,81 +5,125 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Detail Booking #BK{{ str_pad($data->id, 3, '0', STR_PAD_LEFT) }}</title>
     <link rel="stylesheet" href="{{ asset('style1.css') }}">
-    <link rel="stylesheet" href="{{ asset('riwayat_booking.css') }}">
+    <link rel="stylesheet" href="{{ asset('detail_booking.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 </head>
 <body>
 <div class="container">
-    <main class="main" style="width: 100%; max-width: 800px; margin: 40px auto; padding: 0 20px;">
-        <header class="page-header" style="margin-bottom: 20px; display: flex; align-items: center; gap: 15px;">
-            <a href="{{ route('booking.history') }}" style="padding: 8px 15px; background: #f1faee; border: 1px solid #dee2e6; border-radius: 6px; text-decoration: none; color: #1d3557; font-size: 0.9rem;">
-                ⬅️ Kembali
-            </a>
-            <h1 style="margin: 0; font-size: 1.6rem;">Detail Booking #BK{{ str_pad($data->id, 3, '0', STR_PAD_LEFT) }}</h1>
-        </header>
+    <main class="main" style="width: 100%; margin: 0; padding: 0;">
+        <div class="detail-wrapper">
+            
+            <div class="info-card" id="receipt-box">
+                <h3>FULL THROTTLE</h3>
+                
+                <div class="info-row">
+                    <span class="label">ID Booking</span>
+                    <span class="value">#BK{{ str_pad($data->id, 3, '0', STR_PAD_LEFT) }}</span>
+                </div>
 
-        <div class="info-card">
-            <h3>Status Pemesanan</h3>
-            <div class="info-row">
-                <span class="label">Status Tiket</span>
-                <span class="status-badge {{ $status }}" style="padding: 4px 10px; border-radius: 20px; font-weight: bold; font-size: 0.85rem;">{{ ucfirst($data->status) }}</span>
-            </div>
-            <div class="info-row">
-                <span class="label">Waktu Pemesanan</span>
-                <span class="value">{{ date('d M Y, H:i', strtotime($data->created_at)) }} WIB</span>
-            </div>
-        </div>
+                <div class="info-row">
+                    <span class="label">Pemesan</span>
+                    <span class="value">{{ $data->nama_user }}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Tanggal</span>
+                    <span class="value">{{ date('d M Y', strtotime($data->tanggal_booking)) }}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Jam Sesi</span>
+                    <span class="value">{{ date('H:i', strtotime($data->jam_booking)) }} WIB</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Paket Bermain</span>
+                    <span class="value">{{ ucfirst($data->nama_paket) }}</span>
+                </div>
+                
+                <div class="info-row">
+                    <span class="label">Pemain</span>
+                    <span class="value">{{ $data->jumlah_orang }} Orang</span>
+                </div>
 
-        <div class="info-card">
-            <h3>Detail Jadwal Balapan</h3>
-            <div class="info-row">
-                <span class="label">Nama Pemesan</span>
-                <span class="value">{{ $data->nama_user }}</span>
-            </div>
-            <div class="info-row">
-                <span class="label">Paket Bermain</span>
-                <span class="value"><strong>{{ ucfirst($data->nama_paket) }}</strong> ({{ $data->durasi_menit ?? 15 }} Menit)</span>
-            </div>
-            <div class="info-row">
-                <span class="label">Tanggal Bermain</span>
-                <span class="value">{{ date('d F Y', strtotime($data->tanggal_booking)) }}</span>
-            </div>
-            <div class="info-row">
-                <span class="label">Jam Sesi</span>
-                <span class="value">{{ date('H:i', strtotime($data->jam_booking)) }} WIB</span>
-            </div>
-            <div class="info-row">
-                <span class="label">Jumlah Peserta</span>
-                <span class="value">{{ $data->jumlah_orang }} Orang</span>
-            </div>
-        </div>
+                <div class="info-row total-row">
+                    <span class="label">Total Bayar</span>
+                    <span class="value">Rp {{ number_format($data->total_harga, 0, ',', '.') }}</span>
+                </div>
+                
+                <div class="info-row" style="border-bottom: none; justify-content: center; margin-top: 15px;">
+                    <span class="status-stamp {{ strtolower($data->status) }}">
+                        {{ strtoupper($data->status) }}
+                    </span> 
+                </div>
 
-        <div class="info-card">
-            <h3>Rincian Pembayaran</h3>
-            <div class="info-row" style="border-top: 2px dashed #dee2e6; padding-top: 15px; margin-top: 10px; display: flex; justify-content: space-between;">
-                <span class="label" style="font-size: 1.1rem; font-weight: 700;">Total Bayar</span>
-                <span class="value" style="font-size: 1.2rem; color: #e63946; font-weight: 700;">
-                    Rp {{ number_format($data->total_harga, 0, ',', '.') }}
-                </span>
+                <div class="barcode-section">
+                    <div class="barcode-bars">||||||| || |||| ||| ||||</div>
+                    <span class="barcode-text">SIMPAN STRUK INI SEBAGAI BUKTI</span>
+                    <span class="barcode-text">{{ date('d/m/Y H:i:s', strtotime($data->created_at)) }}</span>
+                </div>
             </div>
-        </div>
 
-        <div style="margin-top: 25px; display: flex; gap: 15px; justify-content: flex-end;">
-            @if($can_cancel)
-                <form action="{{ route('booking.cancel', $data->id) }}" method="POST" onsubmit="return confirm('Apakah Anda benar-benar yakin ingin membatalkan booking ini?')">
-                    @csrf
-                    <button type="submit" style="background-color: #e63946; color: white; padding: 10px 20px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">
-                        🚫 Batalkan Booking
-                    </button>
-                </form>
-            @endif
+            <div class="btn-group">
+                
+                <button id="btn-download" style="width: 100%; padding: 16px; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; background: #10b981; color: white; border: none; margin-bottom: 15px; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.2); transition: all 0.2s ease;">
+                     Download Struk
+                </button>
 
-            @if(empty($data->bukti_transfer) && $status === 'aktif')
-                <a href="{{ route('pembayaran.index') }}" style="background-color: #1d3557; color: white; padding: 10px 20px; text-decoration: none; border-radius: 6px; font-weight: bold;">
-                    💳 Selesaikan Pembayaran
+                <a href="{{ route('booking.history') }}" class="btn-action secondary" style="margin-bottom: 15px;">
+                    &larr; Kembali ke Riwayat
                 </a>
-            @endif
+                
+                @if($can_cancel)
+                    <form action="{{ route('booking.cancel', $data->id) }}" method="POST" onsubmit="return confirm('Apakah Anda benar-benar yakin ingin membatalkan booking ini?')" style="width: 100%; margin-bottom: 15px;">
+                        @csrf
+                        <button type="submit" style="width: 100%; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; background: #ef4444; color: white; border: none; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.2);">
+                            🚫 Batalkan Booking
+                        </button>
+                    </form>
+                @endif
+
+                @if(empty($data->bukti_transfer) && strtolower($data->status) === 'aktif')
+                    <a href="{{ route('pembayaran.index') }}" style="display: block; width: 100%; padding: 16px; border-radius: 12px; font-weight: 700; font-size: 15px; text-align: center; cursor: pointer; text-decoration: none; background: #1d3557; color: white; box-shadow: 0 4px 12px rgba(29, 53, 87, 0.2);">
+                        💳 Selesaikan Pembayaran
+                    </a>
+                @endif
+            </div>
+
         </div>
     </main>
 </div>
+
+<script>
+    document.getElementById('btn-download').addEventListener('click', function() {
+        const receipt = document.getElementById('receipt-box');
+        const btn = this;
+        const originalText = btn.innerHTML;
+        
+        // Ubah teks tombol jadi loading sementara
+        btn.innerHTML = '⏳ Memproses Struk...';
+        btn.style.opacity = '0.7';
+
+        // Setel konfigurasi kualitas gambar
+        html2canvas(receipt, {
+            scale: 3, // Skala 3x lipat untuk hasil gambar super jernih (HD)
+            backgroundColor: "#ffffff", // Latar belakang putih bersih
+            useCORS: true
+        }).then(canvas => {
+            // Proses mengubah struktur HTML ke wujud file Gambar PNG
+            let link = document.createElement('a');
+            link.download = 'Struk_GoKart_BK{{ str_pad($data->id, 3, "0", STR_PAD_LEFT) }}.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            // Kembalikan tombol seperti semula
+            btn.innerHTML = '✅ Berhasil Diunduh!';
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.style.opacity = '1';
+            }, 2000);
+        });
+    });
+</script>
 </body>
 </html>

@@ -45,7 +45,7 @@
     <aside class="sidebar">
         <div class="sidebar-top">
             <div class="brand">
-                <h2>GoKart Racing</h2>
+                <h2>FULL THROTTLE</h2>
                 <p>Booking System</p>   
             </div>
             <ul class="nav-menu">
@@ -101,39 +101,40 @@
         </section>
 
         <section class="booking">
-    <h2>Booking Berikutnya</h2>
-    <div class="booking-list">
-        @if(count($next_bookings) > 0)
-            @foreach($next_bookings as $row)
-                <div class="card booking-box" style="margin-bottom: 1rem;">
-                    <div class="booking-left">
-                        <p class="booking-date">
-                            📅 {{ $row->tanggal_booking ? date('d M Y', strtotime((string)$row->tanggal_booking)) : '-' }} | 
-                            ⏰ {{ $row->jam_booking ? date('H:i', strtotime((string)$row->jam_booking)) : '-' }}
-                        </p>
-                        <div class="booking-detail">
-                            <span><strong>Paket:</strong> {{ $row->nama_paket }}</span>
-                            <span><strong>Durasi:</strong> {{ (int)$row->durasi_menit }} Menit</span>
-                            <span><strong>Pemain:</strong> {{ (int)$row->jumlah_orang }} Orang</span>
-                            @if(!empty($row->is_open_match))
-                                <span class="om-badge" style="margin-left:0;">🟢 OPEN MATCH</span>
-                            @endif
+            <h2>Booking Berikutnya</h2>
+            <div class="booking-list">
+                @if(count($next_bookings) > 0)
+                    @foreach($next_bookings as $row)
+                        <div class="card booking-box" style="margin-bottom: 1rem;">
+                            <div class="booking-left">
+                                <p class="booking-date">
+                                    📅 {{ $row->tanggal_booking ? date('d M Y', strtotime((string)$row->tanggal_booking)) : '-' }} | 
+                                    ⏰ {{ $row->jam_booking ? date('H:i', strtotime((string)$row->jam_booking)) : '-' }}
+                                </p>
+                                <div class="booking-detail">
+                                    <span><strong>Paket:</strong> {{ $row->nama_paket }}</span>
+                                    <span><strong>Durasi:</strong> {{ (int)$row->durasi_menit }} Menit</span>
+                                    <span><strong>Pemain:</strong> {{ (int)$row->jumlah_orang }} Orang</span>
+                                    @if(!empty($row->is_open_match))
+                                        <span class="om-badge" style="margin-left:0;">🟢 OPEN MATCH</span>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="booking-right">
+                                <button class="btn btn-secondary" onclick="window.location.href='{{ route('booking.detail', $row->id) }}'">
+                                    Detail
+                                </button>
+                            </div>
                         </div>
+                    @endforeach
+                @else
+                    <div class="card" style="text-align: center; padding: 2rem; color: #6c757d; font-style: italic;">
+                        Belum ada jadwal booking terdekat.
                     </div>
-                    <div class="booking-right">
-                        <button class="btn btn-secondary" onclick="window.location.href='{{ route('booking.detail', $row->id) }}'">
-                            Detail
-                        </button>
-                    </div>
-                </div>
-            @endforeach
-        @else
-            <div class="card" style="text-align: center; padding: 2rem; color: #6c757d; font-style: italic;">
-                Belum ada jadwal booking terdekat.
+                @endif
             </div>
-        @endif
-    </div>
-</section>
+        </section>
+        
         <section class="aksi">
             <h2>Aksi Cepat</h2>
             <div class="aksi-container">
@@ -142,17 +143,17 @@
                     <p>Pilih jadwal dan mulai balapan</p>
                 </div>
 
-                <div class="card aksi-box clickable" onclick="window.location.href='#'">
+                <div class="card aksi-box clickable" onclick="window.location.href='{{ route('leaderboard.index') }}'">
                     <h3>Lihat Leaderboard</h3>
                     <p>Cek ranking pemain terbaik</p>
                 </div>
 
-                <div class="card aksi-box clickable" onclick="window.location.href='#'">
+                <div class="card aksi-box clickable" onclick="window.location.href='{{ route('profil.index') }}'">
                     <h3>Profil Saya</h3>
                     <p>Kelola data diri dan keamanan sandi</p>
                 </div>
 
-                <div class="card aksi-box clickable" onclick="window.location.href='#'">
+                <div class="card aksi-box clickable" onclick="alert('Fitur Lisensi Pembalap sedang dalam tahap pengembangan! 🏎️');">
                     <h3>Lisensi Pembalap</h3>
                     <p>Lihat status nomor lisensi balap Anda</p>
                 </div>
@@ -162,7 +163,7 @@
         <section>
             <div class="om-section-header">
                 <h2>🏁 Open Match Tersedia</h2>
-                <a href="#">Lihat Semua &rarr;</a>
+                <a href="{{ route('open-match.index') }}">Lihat Semua &rarr;</a>
             </div>
             <div class="om-grid">
                 @if(count($open_matches) > 0)
@@ -186,7 +187,7 @@
                     @endforeach
                 @else
                     <div class="card om-empty" style="grid-column: 1/-1;">
-                        <p>🏁 Belum ada Open Match saat ini. <a href="#" style="color:var(--primary);">Cek nanti</a> atau <a href="{{ route('booking') }}" style="color:var(--primary);">buat booking baru!</a></p>
+                        <p>🏁 Belum ada Open Match saat ini. <a href="{{ route('open-match.index') }}" style="color:var(--primary);">Cek nanti</a> atau <a href="{{ route('booking') }}" style="color:var(--primary);">buat booking baru!</a></p>
                     </div>
                 @endif
             </div>
@@ -209,10 +210,10 @@
                             </div>
                         </div>
                         <div class="booking-right">
-                            <button class="btn btn-secondary" onclick="window.location.href='#'">
-                                Detail
-                            </button>
-                        </div>
+                        <button class="btn btn-secondary" onclick="window.location.href='{{ route('booking.detail', $p->booking_id) }}'">
+                            Detail
+                        </button>
+                    </div>
                     </div>
                 @endforeach
             </div>

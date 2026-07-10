@@ -108,7 +108,7 @@
         </div>
     </div>
 
-    <div class="price-container-panel">
+    <div class="price-container-panel" style="margin-bottom: 30px;">
         <h2 class="panel-header" style="text-align:center;font-family:'Orbitron',sans-serif;color:#fff;">Tarif Bermain</h2>
         <p class="panel-desc" style="text-align:center;color:#9ca3af;margin-bottom:3.5rem;">Harga per kart, berlaku untuk semua durasi sesi — otomatis terdeteksi saat booking</p>
         

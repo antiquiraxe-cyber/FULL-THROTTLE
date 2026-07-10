@@ -12,7 +12,7 @@
         <aside class="sidebar">
             <div class="sidebar-top">
                 <div class="brand">
-                    <h2>GoKart Racing</h2>
+                    <h2>FULL THROTTLE</h2>
                     <p>Booking System</p>
                 </div>
 
@@ -27,16 +27,19 @@
                 <li><a href="{{ route('profil.index') }}" class="nav-link "><span>Profil Saya</span></a></li>
             </ul>
             </div>
-
-            <div class="sidebar-bottom">
+                <div class="sidebar-bottom">
                 <div class="sidebar-user">
                     <p><strong>{{ $user_logged->nama_lengkap }}</strong></p>
                     <small>{{ $user_logged->email }}</small>
                 </div>
-                <form action="{{ route('logout') }}" method="POST">
+                
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
                     @csrf
-                    <button type="submit" class="logout-btn" onclick="return confirm('Apakah Anda yakin ingin keluar?')">Logout</button>
                 </form>
+                
+                <button type="button" class="logout-btn" onclick="if(confirm('Apakah Anda yakin ingin keluar?')) document.getElementById('logout-form').submit();">
+                    Logout
+                </button>
             </div>
         </aside>
 
@@ -66,7 +69,7 @@
                             <th style="text-align: center;">Sektor 2</th>
                             <th style="text-align: center;">Sektor 3</th>
                             <th style="text-align: right;">Total Lap</th>
-                            <th style="text-align: center;">Posisi Finish</th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -83,13 +86,11 @@
                             <td style="text-align: right;" class="total-time-highlight">
                                 {{ number_format($row->total_lap, 3) }} <span>detik</span>
                             </td>
-                            <td style="text-align: center;">
-                                <span class="finish-badge P-{{ $row->posisi_finish }}">P{{ $row->posisi_finish }}</span>
-                            </td>
+                        
                         </tr>
                         @empty
                         <tr>
-                            <td colspan="7" style="text-align: center; color: gray; padding: 3rem; font-style: italic;">
+                            <td colspan="6" style="text-align: center; color: gray; padding: 3rem; font-style: italic;">
                                 Anda belum memiliki catatan hasil balapan resmi. Selesaikan booking Anda untuk mencetak rekor!
                             </td>
                         </tr>

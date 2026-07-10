@@ -72,7 +72,7 @@ class DashboardController extends Controller
             ->where('peserta_open_match.user_id', $user_id)
             ->where('peserta_open_match.status', 'bergabung')
             ->where('booking.status', 'aktif')
-            ->select('booking.tanggal_booking', 'booking.jam_booking', 'users.nama_lengkap', 'paket_bermain.nama_paket', 'peserta_open_match.id as partisipasi_id')
+            ->select('booking.id as booking_id', 'booking.tanggal_booking', 'booking.jam_booking', 'users.nama_lengkap', 'paket_bermain.nama_paket', 'peserta_open_match.id as partisipasi_id')
             ->orderBy('booking.tanggal_booking', 'asc')
             ->orderBy('booking.jam_booking', 'asc')
             ->get();

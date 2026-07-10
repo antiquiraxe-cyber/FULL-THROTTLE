@@ -11,7 +11,7 @@
 <div class="container">
     <aside class="sidebar">
         <div class="brand">
-            <h2>GoKart Racing</h2>
+            <h2>FULL THROTTLE</h2>
             <p>Booking System</p>
         </div>
             <ul class="nav-menu">

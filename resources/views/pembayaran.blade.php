@@ -46,7 +46,7 @@
     <aside class="sidebar">
         <div class="sidebar-top">
             <div class="brand">
-                <h2>GoKart Racing</h2>
+                <h2>FULL THROTTLE</h2>
                 <p>Booking System</p>
             </div>
             <ul class="nav-menu">
@@ -65,8 +65,12 @@
                 <p><strong>{{ Auth::user()->nama_lengkap }}</strong></p>
                 <small>{{ Auth::user()->email }}</small>
             </div>
-            <form action="{{ route('logout') }}" method="POST" id="logout-form" style="display:none;">@csrf</form>
-            <button class="logout-btn" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</button>
+            <form action="{{ route('logout') }}" method="POST" 
+                onsubmit="return confirm('Apakah Anda yakin ingin keluar dari sistem GoKart Racing?')">
+                @csrf
+                <button type="submit" class="logout-btn" style="width: 100%; border: none; cursor: pointer; text-align: left; background: none;">
+                    <span>Logout</span>
+                </button>
         </div>
     </aside>
 

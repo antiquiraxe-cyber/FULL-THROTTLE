@@ -24,7 +24,7 @@ Route::post('/login', [AuthController::class, 'prosesLogin']);
 Route::get('/register', [AuthController::class, 'tampilRegister'])->name('register');
 Route::post('/register', [AuthController::class, 'prosesRegister']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-Route::post('/midtrans/webhook', [PaymentController::class, 'webhook'])->name('midtrans.webhook');
+Route::get('/logout', [AuthController::class, 'logout'])->name('logout.get');
 
 // Rute Terproteksi (Wajib Login)
 Route::middleware(['auth'])->group(function () {

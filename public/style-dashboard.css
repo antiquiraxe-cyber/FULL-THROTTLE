@@ -270,6 +270,34 @@ body {
 }
 
 /* ==========================================================================
+   EFEK INTERAKTIF KOTAK AKSI CEPAT (HOVER EFFECT)
+   ========================================================================== */
+.aksi-box {
+  /* Menggunakan cubic-bezier agar animasinya membal sangat halus (smooth) ala Apple */
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+  cursor: pointer;
+  border: 2px solid transparent; 
+}
+
+.aksi-box h3 {
+  transition: color 0.3s ease;
+}
+
+/* Saat kursor mouse mengarah ke kotak (Hover) */
+.aksi-box:hover {
+  /* Naik ke atas 7px dan membesar 2% seakan maju mendekati layar */
+  transform: translateY(-7px) scale(1.02); 
+  
+  /* Highlight border pinggiran kotak */
+  border-color: var(--primary-light); 
+}
+
+/* Mengubah warna teks judul saat di-hover agar makin responsif */
+.aksi-box:hover h3 {
+  color: var(--primary);
+}
+
+/* ==========================================================================
    5. MOBILE RESPONSIVE LAYOUT (SCREEN <= 768px)
    ========================================================================== */
 @media screen and (max-width: 1024px) {

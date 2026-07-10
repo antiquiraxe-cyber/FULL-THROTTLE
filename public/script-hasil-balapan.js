@@ -24,18 +24,5 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 2. Event Listener Langsung untuk Tombol Logout di Sidebar
-  const logoutBtn = document.querySelector(".logout-btn");
-  if (logoutBtn) {
-    // Putus total fungsi onclick inline bawaan HTML agar tidak terjadi konfirmasi ganda
-    logoutBtn.removeAttribute("onclick");
-    
-    logoutBtn.addEventListener("click", (e) => {
-      e.preventDefault(); // Menghentikan trigger instan browser
-      
-      if (confirm("Apakah Anda yakin ingin keluar dari sistem GoKart Racing?")) {
-        window.location.href = "../logout.php";
-      }
-    });
-  }
+
 });
